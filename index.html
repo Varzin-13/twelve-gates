@@ -293,7 +293,7 @@ ol.steps li::marker{color:var(--accent);font-weight:900}
     </p>
     <div class="cta">
       <a class="btn primary" href="#simulations">نتایج شبیه‌سازی‌ها</a>
-      <a class="btn ghost" href="دوازده_گیت_سند_کامل_ادغامی_v0_31.md" target="_rel">📄 سند کامل ادغامی ↗</a>
+      <a class="btn ghost" href="سند_طراحی_حکومت_شورایی.md" target="_blank" rel="noopener">📄 سند مادر v0.32 ↗</a>
       <a class="btn ghost" href="نسخه_اجرایی_۳۰_صفحه‌ای.md" target="_rel">📋 نسخه‌ی اجرایی ↗</a>
       <a class="btn ghost" href="منشور_عمومی_دوازده_گیت.md" target="_rel">📜 منشور عمومی ↗</a>
       <a class="btn ghost" href="پیوست_حقوقی.md" target="_rel">⚖️ پیوست حقوقی ↗</a>
@@ -736,80 +736,28 @@ ol.steps li::marker{color:var(--accent);font-weight:900}
 <!-- شبیه‌سازی -->
 <section id="simulations">
   <div class="container">
-    <div class="kicker">بخش ب · پیوست شبیه‌سازی — سه آزمون سخت‌گیرانه‌ی مونت‌کارلو</div>
-    <h2>شبیه‌سازی مونت‌کارلو</h2>
-    <p class="desc">
-      هر شبیه‌سازی یک سؤال و معیار شکست <b>پیش‌ثبت‌شده</b> دارد. پارامترها فرض‌های مدل‌سازی برای آزمون
-      جهت اثرند — نه داده‌ی تجربی مستند و نه پیش‌بینی دقیق رفتار سیاسی واقعی. چهار خطای طراحی در حین
-      ساخت مدل‌ها شناسایی و پیش از انتشار اصلاح شدند (مستند در پیوست فنی مخزن).
-    </p>
-
-    <div class="card sim-card">
-      <div class="sim-head">
-        <h3 style="margin:0">سناریوی ۱ — ائتلاف مادی (امنیت-انرژی-اقتصاد)</h3>
-        <span class="badge b-partial">کاهش‌دهنده، نه مانع</span>
+    <div class="kicker">وضعیت فنی v0.32 · خروجی‌های مشروط به مدل</div>
+    <h2>شبیه‌سازی و ممیزی محاسباتی</h2>
+    <p class="desc">اعداد زیر خروجی کد تحت فرضیات ثبت‌شده‌اند، نه احتمال رویداد سیاسی در ایران یا کشور دیگری. رجیستری کالیبراسیون در v0.32 دارای <b>۰ نگاشت تجربی پذیرفته‌شده</b> است؛ مدل برای پیش‌بینی واقعی یا تصمیم اجرایی اعتبارسنجی نشده است.</p>
+    <div class="grid g2">
+      <div class="card"><h3>آخرین خط پایهٔ stress فریز‌شده</h3><p>۳۰۰ اجرا × ۵۲۰ تیک</p>
+        <div class="stats">
+          <div class="stat"><b>۰٫۹۷۰۰</b><span>endpoint تصاحبِ کدشده</span></div>
+          <div class="stat"><b>۰٫۵۶۲۲</b><span>میانگین سهم زمان اضطراری</span></div>
+          <div class="stat"><b>۰٫۸۷۶۶</b><span>نسبت وزنی پیشنهادهای تصویب‌شده</span></div>
+        </div><p class="desc">این endpoint تعریف‌شده در مدل است؛ آن را نباید «۹۷٪ احتمال تصاحب در جهان واقعی» تعبیر کرد.</p>
       </div>
-      <p style="font-size:.88rem;color:var(--ink2)">آیا سه گیت با منافع مکمل می‌توانند حتی با مکانیزم‌های بند ۳.۶ تصمیمات کلیدی را تصاحب کنند؟ (۳۰۰ اجرا × ۲۰۰۰ دوره)</p>
-      <div class="bar-row"><div class="bar-label">بدون مکانیزم کاهش‌دهنده</div><div class="bar-track"><div class="bar-fill f-red" data-w="94"><span>٪۲۸.۲</span></div></div></div>
-      <div class="bar-row"><div class="bar-label">با مکانیزم‌های بند ۳.۶</div><div class="bar-track"><div class="bar-fill f-amber" data-w="80"><span>٪۲۳.۹</span></div></div></div>
-      <div class="bar-row"><div class="bar-label">سطح شانس (ائتلاف تصادفی)</div><div class="bar-track"><div class="bar-fill f-gray" data-w="33"><span>٪۹.۹</span></div></div></div>
-      <p style="font-size:.85rem;margin-top:8px">نتیجه: کاهش فقط ٪۱۵؛ کارتل همچنان تقریباً <b>۲.۴ برابر</b> بیشتر از ائتلاف تصادفی موفق می‌شود — اذعان «کاهش‌دهنده، نه مانع» با عدد تأیید شد.</p>
-      <div class="chart-detail">
-        <img class="chart-light" src="scenario1_chart_light.png" alt="نمودار تفصیلی سناریوی ۱ — نرخ تصاحب تصمیمات با بازه‌ی خطا">
-        <img class="chart-dark" src="scenario1_chart_dark.png" alt="نمودار تفصیلی سناریوی ۱ — نرخ تصاحب تصمیمات با بازه‌ی خطا">
-        <div class="chart-caption">نمودار کامل با بازه‌ی خطا (انحراف معیار) — کد: <span class="mono" dir="ltr">simulations/scenario1_coalition_capture.py</span> · داده‌ی خام: <span class="mono" dir="ltr">simulations/results/scenario1_results.json</span></div>
+      <div class="card"><h3>تحلیل حساسیت LHS</h3><p>۶۴ نقطهٔ پارامتری × ۶ seed مشترک × ۵۲۰ تیک</p>
+        <ul><li><b>۰ تا ۱:</b> دامنهٔ endpoint مدل‌شده در فضای بررسی‌شده</li><li><b>−۰٫۷۰۷:</b> همبستگی رتبه‌ای اکتشافی theta_pair</li><li><b>+۰٫۵۷۷:</b> همبستگی رتبه‌ای اکتشافی ضریب قدرت اجرایی مادی</li></ul>
+        <p class="desc">همبستگی‌ها توصیف همان فضای پارامتری‌اند؛ رابطهٔ علّی یا تجربی در جهان واقعی نیستند.</p>
       </div>
+      <div class="card"><h3>عدم‌قطعیت ساختاری</h3><p>در theta=0.600، سه روش تجمیع دوجانبهٔ امتیاز ائتلاف (minimum / mean / maximum) به‌ترتیب خروجی‌های ۰٫۶۶۷ / ۰٫۵۰۰ / ۰٫۶۶۷ داده‌اند.</p><p class="desc">انتخاب ساختار مدل بر نتیجه اثر می‌گذارد؛ هیچ‌یک از این روش‌ها به‌عنوان قاعدهٔ نهادی برتر انتخاب نشده است.</p></div>
+      <div class="card"><h3>ممیزی چرخش و ناظر</h3><p>قاعدهٔ +6 در یک چرخه ۱۲ جفت مرتب از ۱۳۲ جفت غیرخودی ممکن را پوشش می‌دهد (حدود ۹٫۰۹٪) و ۶ زوج متقابل دارد.</p><p class="desc">این نتیجه ترکیبیاتی است، نه اثبات کارایی سیاسی یا پوشش کامل نظارت.</p></div>
     </div>
-
-    <div class="card sim-card">
-      <div class="sim-head">
-        <h3 style="margin:0">سناریوی ۲ — نهادینه‌شدن اضطرار در جنگ فرسایشی</h3>
-        <span class="badge b-open">نگرانی جدی تأیید شد</span>
-      </div>
-      <p style="font-size:.88rem;color:var(--ink2)">در جنگ طولانی‌مدت (~۲.۳ سال)، آیا فیوز ۱۴روزه + مرجع قضایی مستقل مانع «وضعیت استثنایی دائمی با ظاهر قانونی» می‌شود؟ (۵۰۰ اجرا × تا ۶۰ چرخه)</p>
-      <div class="bar-row"><div class="bar-label">فقط فیوز ۱۴روزه + رأی ۲/۳</div><div class="bar-track"><div class="bar-fill f-red" data-w="76"><span>٪۷۶.۰</span></div></div></div>
-      <div class="bar-row"><div class="bar-label">+ مرجع قضایی مستقل (۳.۶)</div><div class="bar-track"><div class="bar-fill f-amber" data-w="70"><span>٪۶۹.۸</span></div></div></div>
-      <p style="font-size:.85rem;margin-top:8px">نتیجه: حتی با خوش‌بینانه‌ترین فرض برای مرجع قضایی، سیستم به‌طور میانگین <b>~٪۷۰ از زمان جنگ</b> در حالت اضطراری می‌ماند. هیچ راه‌حل مؤثری یافت نشد.</p>
-      <div class="chart-detail">
-        <img class="chart-light" src="scenario2_chart_light.png" alt="نمودار تفصیلی سناریوی ۲ — توزیع کامل و مقایسه‌ی میانگین">
-        <img class="chart-dark" src="scenario2_chart_dark.png" alt="نمودار تفصیلی سناریوی ۲ — توزیع کامل و مقایسه‌ی میانگین">
-        <div class="chart-caption">پانل چپ: توزیع کامل ۵۰۰ اجرا (نه فقط میانگین) — خوشه‌ی نزدیک به ٪۱۰۰ را می‌بینید · کد: <span class="mono" dir="ltr">simulations/scenario2_emergency_institutionalization.py</span> · داده‌ی خام: <span class="mono" dir="ltr">simulations/results/scenario2_results.json</span></div>
-      </div>
-    </div>
-
-    <div class="card sim-card">
-      <div class="sim-head">
-        <h3 style="margin:0">سناریوی ۳ — فروپاشی هم‌زمان (زلزله‌ی بزرگ تهران)</h3>
-        <span class="badge b-good">راه‌حل مؤثر</span>
-      </div>
-      <p style="font-size:.88rem;color:var(--ink2)">اگر زیرساخت حیاتی (دبیرخانه‌ی Mirror-13، سجل عمومی، منبع انتروپی Gate Zero) در ۱، ۲ یا ۳ شهر پراکنده باشد، زمان بازیابی چقدر تغییر می‌کند؟ (۲۰۰۰ اجرا)</p>
-      <div class="bar-row"><div class="bar-label">۱ شهر (بدون پراکندگی)</div><div class="bar-track"><div class="bar-fill f-red" data-w="94"><span>۳۹.۴ روز</span></div></div></div>
-      <div class="bar-row"><div class="bar-label">۲ شهر (پراکندگی جزئی)</div><div class="bar-track"><div class="bar-fill f-amber" data-w="77"><span>۳۲.۲ روز</span></div></div></div>
-      <div class="bar-row"><div class="bar-label">۳ شهر (بند ۳.۶)</div><div class="bar-track"><div class="bar-fill f-green" data-w="49"><span>۲۰.۶ روز</span></div></div></div>
-      <p style="font-size:.85rem;margin-top:8px">نتیجه: پراکندگی کامل زمان بازیابی را تقریباً <b>نصف</b> می‌کند — تنها سناریویی که مکانیزم پیشنهادی بدون قید مؤثر است، چون مسئله ماهیتاً <b>مهندسی/فیزیکی</b> است، نه سیاسی/بازگشتی.</p>
-      <div class="chart-detail">
-        <img class="chart-light" src="scenario3_chart_light.png" alt="نمودار تفصیلی سناریوی ۳ — توزیع زمان بازیابی و مقایسه‌ی میانگین">
-        <img class="chart-dark" src="scenario3_chart_dark.png" alt="نمودار تفصیلی سناریوی ۳ — توزیع زمان بازیابی و مقایسه‌ی میانگین">
-        <div class="chart-caption">پانل چپ: توزیع کامل زمان بازیابی در هر سه حالت پراکندگی — کد: <span class="mono" dir="ltr">simulations/scenario3_simultaneous_failure.py</span> · داده‌ی خام: <span class="mono" dir="ltr">simulations/results/scenario3_results.json</span></div>
-      </div>
-    </div>
-
-    <h3>جمع‌بندی مقایسه‌ای</h3>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>سناریو</th><th>مکانیزم پیشنهادی</th><th>اثر اندازه‌گیری‌شده</th><th>نتیجه</th></tr></thead>
-        <tbody>
-          <tr><td>۱ · ائتلاف مادی</td><td>تفکیک بودجه + ممنوعیت پرسنلی</td><td>کاهش فقط ٪۱۵؛ همچنان ×۲.۴ سطح شانس</td><td><span class="badge b-partial">کاهش‌دهنده، نه مانع</span></td></tr>
-          <tr><td>۲ · نهادینه‌شدن اضطرار</td><td>فیوز + مرجع قضایی مستقل</td><td>کاهش فقط ٪۸؛ ~٪۷۰ زمان جنگ در اضطرار</td><td><span class="badge b-open">نگرانی جدی تأیید شد</span></td></tr>
-          <tr><td>۳ · فروپاشی هم‌زمان</td><td>پراکندگی جغرافیایی ۳شهره</td><td>٪۴۸ کاهش زمان بازیابی</td><td><span class="badge b-good">راه‌حل مؤثر</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note green">
-      <b>الگوی کلی:</b> مسائل مهندسی/فیزیکی (سناریوی ۳) با راه‌حل مهندسی به‌طور معنادار حل می‌شوند؛
-      مسائل سیاسی/بازگشتی (سناریوهای ۱ و ۲) با راهکارهای داخل معماری فقط تا حدی کاهش می‌یابند و
-      راه‌حل واقعی‌شان بیرون از معماری است — دقیقاً همخوان با استدلال نظری بخش ۳.۶.
-      کد کامل و قابل‌اجرای هر سه شبیه‌سازی (پایتون) در پوشه‌ی <a href="https://github.com/Varzin-13/twelve-gates/tree/main/simulations" style="color:var(--accent)" dir="ltr">simulations/</a> مخزن موجود است — همراه با <span class="mono" dir="ltr">README.md</span> راهنمای بازتولید، اسکریپت‌های رسم نمودار (<span class="mono" dir="ltr">theme_dark.py</span>، <span class="mono" dir="ltr">persian_text.py</span>، <span class="mono" dir="ltr">persian_shaping.py</span>)، و پوشه‌ی <span class="mono" dir="ltr">results/</span> با خروجی JSON خام هر سه سناریو.
+    <div class="note"><b>مرزهای باز:</b> Gate Zero قرارداد رابط/ماشین حالت محدود دارد، اما مدل رفتاری جمعیتِ کالیبره‌شده ندارد؛ مسئلهٔ بازگشتی مشروعیت حل نشده است. اثر رفتاری Mirror-13 عمدتاً خارج از ABM است. اسکلت پژوهشی TLA+ و finite-state checker موجودند، اما اجرای کامل TLC ادعا نمی‌شود.</div>
+    <div class="card"><h3>بازبینی و بازتولید</h3>
+      <p>شرح کامل نتایج، روش، محدودیت‌ها و منشأ artifactها در <a href="docs/FINAL_RESEARCH_STATUS_v0.32.md">گزارش نهایی v0.32</a>، <a href="پیوست_شبیه‌سازی_و_کد.md">پیوست شبیه‌سازی</a> و <a href="simulations/results/FROZEN_ARTIFACT_MANIFEST.json">manifest نتایج فریز‌شده</a> ثبت شده است.</p>
+      <p>نمودارها و خروجی‌های سناریوهای قدیمی ۱ تا ۳ در مخزن برای حفظ سابقه باقی مانده‌اند؛ آن‌ها نباید به‌عنوان نتایج جاری v0.32 بازنمایی شوند. سناریوهای ۴ و ۵ نیز تحلیل‌های sensitivity مصنوعی/شرطی و غیرکالیبره‌اند، نه برآورد احتمال واقعی بازیگران سیاسی.</p>
     </div>
   </div>
 </section>
@@ -885,69 +833,23 @@ ol.steps li::marker{color:var(--accent);font-weight:900}
         </div></div>
       </div>
       <div class="acc-item">
-        <button class="acc-btn">۶.۵ · از چشم‌انداز به فرضیه‌ی آزموده‌شده — شبیه‌سازی چندعامله <span class="chev">▾</span></button>
+        <button class="acc-btn">۶.۵ · ممیزی محاسباتی v0.32 — وضعیت جاری <span class="chev">▾</span></button>
         <div class="acc-body"><div class="acc-body-inner">
-          برای مدل‌سازی بازیگران سیاسی رقیب چارچوب‌های استاندارد وجود دارند (Mesa در پایتون، NetLogo)،
-          اما هیچ مدل عامل‌محورِ «بدون جانبداری ایدئولوژیک» واقعاً وجود ندارد — خودِ انتخاب پارامترها
-          یک تصمیم ارزشی است.
-          <br><br><b>به‌روزرسانی — کد واقعی نوشته و اجرا شد:</b> پس از طراحی مشخصات کامل (کلاس‌ها، ۱۱
-          استیج، فرمول‌های چرخش/ائتلاف/کارتل) توسط یک مدل مستقل، این مشخصات به کد پایتون واقعی تبدیل و
-          اجرا شد (بدون پکیج mesa که در این محیط قابل‌نصب نبود؛ منطق معادل با پایتون خالص + numpy).
-          <br><br><b>یک باگ واقعی پیدا و رفع شد:</b> نسخه‌ی اول اشتباه چک می‌کرد «آیا نویسنده‌ی گزارش
-          خودش را تأیید کرده» (همیشه نادرست)، که باعث سقوط مصنوعی اعتماد به صفر می‌شد. پس از رفع، پویایی
-          اعتماد درست کار کرد.
+          <p><b>مرز ادعا:</b> نتایج زیر خروجی مدل تحت فرضیات ثبت‌شده‌اند، نه احتمال سیاسی یا پیش‌بینی رفتار واقعی. رجیستری کالیبراسیون در v0.32 دارای <b>۰ نگاشت تجربی پذیرفته‌شده</b> است.</p>
           <table style="width:100%;margin-top:10px;font-size:.85rem">
-            <tr><th style="text-align:right;padding:4px">سناریو</th><th style="padding:4px">کارتل</th><th style="padding:4px">زمان اضطراری</th></tr>
-            <tr><td style="padding:4px">پایه (بدون شوک)</td><td style="padding:4px">۰٪</td><td style="padding:4px">۰٪</td></tr>
-            <tr><td style="padding:4px">تحت فشار (خوشه‌ی امنیت-انرژی-اقتصاد)</td><td style="padding:4px"><b>۱۰۰٪</b></td><td style="padding:4px">۶۳.۶٪</td></tr>
+            <tr><th style="text-align:right;padding:4px">آخرین stress فریز‌شده</th><th style="padding:4px">خروجی</th></tr>
+            <tr><td style="padding:4px">تعداد اجرا × تیک</td><td style="padding:4px">۳۰۰ × ۵۲۰</td></tr>
+            <tr><td style="padding:4px">endpoint تصاحبِ کدشده</td><td style="padding:4px"><b>۰٫۹۷۰۰۰۰</b></td></tr>
+            <tr><td style="padding:4px">میانگین سهم زمان اضطراری</td><td style="padding:4px">۰٫۵۶۲۱۶۷</td></tr>
+            <tr><td style="padding:4px">نسبت وزنی پیشنهادهای تصویب‌شده</td><td style="padding:4px">۰٫۸۷۶۶۴۷</td></tr>
           </table>
-          <p class="q" style="margin-top:8px">⚠ نتایج با پارامترهای صریحاً hypothesis-برچسب‌خورده و
-          غیرکالیبره به‌دست آمدند. برچسب از 🔵 چشم‌انداز به 🟡 فرضیه ارتقا یافت — هرگز به 🟢 نمی‌رسد تا
-          داده‌ی کالیبراسیون واقعی در دسترس باشد. کد کامل در مخزن موجود است.</p>
-
-          <p style="margin-top:12px"><b>تحلیل حساسیت — جانبداری پارامتری با عدد، نه فقط ادعا:</b> سه
-          پارامتر کلیدی سیستماتیک تغییر داده شدند (هرکدام ۴۰ اجرای مستقل):</p>
-          <table style="width:100%;margin-top:6px;font-size:.85rem">
-            <tr><th style="text-align:right;padding:4px">پارامتر</th><th style="padding:4px">نتیجه</th></tr>
-            <tr><td style="padding:4px">آستانه‌ی ائتلاف (۰.۴۵-۰.۶۵)</td><td style="padding:4px">۱۰۰٪ تا ۰.۶۰، سپس سقوط ناگهانی به ۰٪ در ۰.۶۵</td></tr>
-            <tr><td style="padding:4px">نسبت وزن اعتماد/هم‌راستایی</td><td style="padding:4px">نسبتاً پایدار (۹۲.۵٪ تا ۱۰۰٪)</td></tr>
-            <tr><td style="padding:4px"><b>توزیع اولیه‌ی قدرت خوشه‌ی مادی</b></td><td style="padding:4px"><b>۰٪ (بدون برتری) در برابر ۱۰۰٪ (با برتری)</b></td></tr>
-          </table>
-          <div class="note red" style="margin-top:8px">
-            <b>یافته‌ی فروتنانه:</b> نتیجه‌ی «۱۰۰٪ کارتل» عمدتاً معلول انتخاب خودمان بود — دادن قدرت اجرایی
-            اولیه‌ی بالاتر به خوشه‌ی امنیت-انرژی-اقتصاد. بدون آن برتری، کارتل هرگز شکل نگرفت. یافته‌ی قبلی
-            باید بازتفسیر شود: نه «تأیید تجربی هشدار بند ۳.۶»، بلکه «مدل همان چیزی را پس داد که در تنظیم
-            اولیه‌اش فرض کرده بودیم» — نمونه‌ی دقیق همان جانبداری پارامتری‌ای که این بند هشدار می‌داد.
-          </div>
-
-          <p style="margin-top:12px"><b>✅ بند مستقل — پرسش درست درباره‌ی گذار فاز تیز theta_pair:</b>
-          کدام متغیر واقعی جهان به theta_pair نگاشت می‌شود؟ اگر پاسخ چیزی مانند «هزینه‌ی سیاسی توافق
-          پنهان میان نخبگان» باشد، شبیه‌سازی می‌تواند توصیه‌ی سیاستی مشخص تولید کند، نه فقط هشدار انتزاعی.</p>
+          <p class="q" style="margin-top:8px">۰٫۹۷۰۰ یک endpoint تعریف‌شده در مدل است؛ به‌هیچ‌وجه «۹۷٪ احتمال تصاحب در ایران» نیست.</p>
+          <p style="margin-top:12px"><b>تحلیل حساسیت LHS:</b> ۶۴ نقطهٔ پارامتری × ۶ seed مشترک × ۵۲۰ تیک؛ endpoint مدل‌شده در فضای بررسی‌شده از ۰ تا ۱ تغییر می‌کند. همبستگی‌های رتبه‌ای اکتشافی: theta_pair ≈ −۰٫۷۰۷ و ضریب قدرت اجرایی مادی ≈ +۰٫۵۷۷. این‌ها توصیف فضای پارامترند، نه رابطهٔ علّی تجربی.</p>
+          <p><b>عدم‌قطعیت ساختاری:</b> در theta=0.600، سه روش minimum / mean / maximum برای تجمیع امتیاز دوجانبه به خروجی‌های ۰٫۶۶۷ / ۰٫۵۰۰ / ۰٫۶۶۷ رسیده‌اند. انتخاب ساختار مدل بر نتیجه اثر دارد.</p>
+          <p><b>وضعیت رابط‌ها:</b> قراردادهای Gate Zero و Mirror-13 آزمون نرم‌افزاری دارند؛ اما مدل رفتاری جمعیت برای Gate Zero کالیبره نشده و اثر رفتاری Mirror-13 عمدتاً خارج از ABM است. مسئلهٔ بازگشتی مشروعیت Gate Zero حل نشده است.</p>
+          <p><b>لایهٔ رسمی:</b> اسکلت پژوهشی TLA+ و finite-state checker موجودند؛ اجرای کامل TLC ادعا نمی‌شود.</p>
           <div class="note">
-            <b>مسیر کالیبراسیون پیشنهادی برای نسخه‌های بعدی:</b>
-            پایگاه‌های <b>V-Dem</b> و <b>Polity</b> برای متغیرهای ائتلاف اجرایی؛ نمونه‌گیری
-            <b>Latin Hypercube</b> روی همه‌ی پارامترها هم‌زمان (نه یک‌به‌یک)؛ انتشار <b>نمودار فاز کامل</b>
-            به‌جای دو سناریوی نقطه‌ای؛ <b>پیش‌ثبت فرضیه</b> پیش از هر اجرا — همان انضباط سناریوهای ۱ تا ۵.
-            <br>⚠ این مسیر هنوز اجرا نشده — 🔵 چشم‌انداز برای خودِ کالیبراسیون می‌ماند؛ فقط نقشه‌ی راه اضافه شد.
-          </div>
-
-          <p style="margin-top:12px"><b>از «قابل‌اجرا با ویرایش کد» به «قابل‌اجرا با ابزار» — تفکیک مهم:</b>
-          دو معنای متفاوت «قابل‌اجرا»: <b>(۱)</b> ابزار نرم‌افزاری واقعی — دستیابی‌پذیر و ساخته شد؛
-          <b>(۲)</b> آماده برای تصمیم‌گیری واقعی — دستیابی‌ناپذیر، چون نیازمند کالیبراسیون با داده‌ای است
-          که وجود ندارد. فقط معنای اول ساخته شد:</p>
-          <ul style="font-size:.88rem;line-height:1.8;padding-right:20px">
-            <li><b>رابط خط‌فرمان</b> (<span class="mono" dir="ltr">run_model.py</span>) — اجرای هر سناریوی
-            دلخواه از یک فایل JSON، بدون دست‌زدن به کد پایتون.</li>
-            <li><b>جدول شفافیت پارامترها</b> (<span class="mono" dir="ltr">param_provenance.py</span>) —
-            از ۱۸ پارامتر کلیدی مدل، فقط ۶ تا مستقیماً از سند می‌آیند؛ ۹ تا کاملاً دلبخواه/غیرکالیبره‌اند.</li>
-            <li><b>۲۲ تست خودکار</b> (<span class="mono" dir="ltr">test_model.py</span>) — شامل تست
-            رگرسیون برای باگ‌های کشف‌شده، تا تکرار نشوند.</li>
-          </ul>
-          <div class="note">
-            <b>دو باگ واقعی دیگر، حین ساخت همین ابزار، پیدا و رفع شد:</b> ۱) JSON کلیدهای عددی دیکشنری
-            (trust_row) را به رشته تبدیل می‌کند — بدون رفع، نتیجه‌ی هر اجرای CLI بی‌صدا با اجرای مستقیم
-            پایتون فرق می‌کرد (۰٪ در برابر ۱۰۰٪ کارتل با همان ورودی). ۲) یک غلط تایپی (کلمه‌ی روسی به‌جای
-            فارسی در پیام خطا) پیدا و اصلاح شد. هردو بلافاصله پس از کشف گزارش شدند، نه پنهان.
+            خروجی‌ها و روش کامل در <a href="docs/FINAL_RESEARCH_STATUS_v0.32.md">گزارش نهایی v0.32</a> و <a href="پیوست_شبیه‌سازی_و_کد.md">پیوست شبیه‌سازی</a> آمده‌اند. نمودارها و خروجی‌های سناریوهای ۱ تا ۳ که در مخزن باقی مانده‌اند، صرفاً سابقهٔ تاریخی‌اند و نتایج جاری v0.32 محسوب نمی‌شوند. سناریوهای ۴ و ۵ نیز تحلیل‌های sensitivity مصنوعی/شرطی و غیرکالیبره‌اند.
           </div>
         </div></div>
       </div>
@@ -1010,15 +912,15 @@ ol.steps li::marker{color:var(--accent);font-weight:900}
       <table>
         <thead><tr><th>مؤلفه</th><th>وضعیت</th><th>شواهد</th><th>آزمون انجام‌شده</th></tr></thead>
         <tbody>
-          <tr><td>۱۲ گیت (معماری)</td><td><span class="badge b-good">پیاده‌سازی مفهومی</span></td><td>سند معماری، پیاده‌سازی وب</td><td>— (هرگز به‌عنوان حکومت واقعی اجرا نشده)</td></tr>
-          <tr><td>فرمول چرخش Z₁₂</td><td><span class="badge b-good">پیاده‌سازی‌شده</span></td><td>اثبات ریاضی، کد اجرایی در همین صفحه</td><td>تأیید کامل، بدون خطای عددی</td></tr>
-          <tr><td>Gate Zero</td><td><span class="badge b-partial">فرضیه</span></td><td>تحلیل منطقی (بند ۳.۱)</td><td>بن‌بست منطقی اثبات‌شده، راه‌حل ندارد</td></tr>
-          <tr><td>شبیه‌سازی سناریو ۱-۳</td><td><span class="badge b-good">پیاده‌سازی‌شده</span></td><td>کد پایتون قابل‌بازتولید، نتایج JSON</td><td>اجرا شد؛ ۴ خطای طراحی یافته و اصلاح شد</td></tr>
-          <tr><td>راهکارهای مادی بند ۳.۶</td><td><span class="badge b-partial">فرضیه</span></td><td>تله‌متری ائتلاف + کلید دوگانه + بودجه‌ی فرمولی (جدید)</td><td>تله‌متری با کد Mesa قابل‌آزمون است</td></tr>
-          <tr><td>پروتکل روز صفر (بخش ۱۰)</td><td><span class="badge b-open">چشم‌انداز</span></td><td>درس‌های تطبیقی گذارهای واقعی</td><td>شبیه‌سازی یا آزمون مستقیم نشده</td></tr>
-          <tr><td>شبیه‌ساز عامل‌محور واقعی (Mesa)</td><td><span class="badge b-partial">فرضیه</span></td><td>کد اجراشده (۶.۵)، ۳۰۰ اجرا × ۲ سناریو</td><td>باگ رفع‌شده؛ کارتل خوشه‌ی مادی زیر فشار بازتولید شد؛ غیرکالیبره</td></tr>
-          <tr><td>بخش ۱۱ (مداخلات نظامی خارجی)</td><td><span class="badge b-neutral">ضمیمه‌ی تجربی</span></td><td>منابع چندگانه مثلث‌سازی‌شده (هزینه‌های جنگ، OHCHR، OCHA، لنست، ACLED)</td><td>راستی‌آزمایی منبع‌محور؛ سه بازیگر با یک استاندارد بررسی شدند</td></tr>
-          <tr><td>بخش ۱۲ (تاریخ تمدن‌ها)</td><td><span class="badge b-neutral">ضمیمه‌ی زمینه‌ای</span></td><td>منابع تاریخی؛ ادعاهای مناقشه‌برانگیز صریحاً علامت‌گذاری‌شده</td><td>راستی‌آزمایی ویراستاری (۱۶ اصلاح) — نه آزمون تجربی</td></tr>
+          <tr><td>۱۲ گیت (معماری)</td><td><span class="badge b-good">پیاده‌سازی مفهومی</span></td><td>سند مادر و نمای عمومی</td><td>هرگز به‌عنوان حکومت واقعی اجرا نشده</td></tr>
+          <tr><td>چرخش Z₁₂</td><td><span class="badge b-good">ریاضی/کدی</span></td><td>gcd(5,12)=1؛ جدول و کد چرخش</td><td>چرخه را تضمین می‌کند؛ توزیع قدرت را اثبات نمی‌کند</td></tr>
+          <tr><td>Mirror-13</td><td><span class="badge b-partial">فرضیه</span></td><td>قواعد و interface contract</td><td>اثر رفتاری عمدتاً خارج از ABM؛ آزمون میدانی نشده</td></tr>
+          <tr><td>Gate Zero</td><td><span class="badge b-partial">فرضیه</span></td><td>قرارداد رابط/ماشین حالت محدود</td><td>رگرسیون مشروعیت حل نشده؛ مدل رفتاری کالیبره نیست</td></tr>
+          <tr><td>مدل عامل‌محور v0.32</td><td><span class="badge b-partial">فرضیهٔ محاسباتی</span></td><td>کد، regression/interface tests و artifactهای فریز‌شده</td><td>۰ نگاشت تجربی پذیرفته‌شده؛ غیرکالیبره</td></tr>
+          <tr><td>stress و LHS v0.32</td><td><span class="badge b-partial">خروجی مدل</span></td><td>۳۰۰×۵۲۰ و ۶۴×۶×۵۲۰</td><td>خروجی مشروط به فرضیات؛ نه احتمال واقعی</td></tr>
+          <tr><td>لایهٔ رسمی</td><td><span class="badge b-partial">اسکلت پژوهشی</span></td><td>TLA+ skeleton و finite-state checker</td><td>اجرای کامل TLC ادعا نمی‌شود</td></tr>
+          <tr><td>پروتکل روز صفر</td><td><span class="badge b-open">چشم‌انداز</span></td><td>درس‌های تطبیقی و پیشنهاد طراحی</td><td>آزمون مستقیم/میدانی نشده</td></tr>
+          <tr><td>کالیبراسیون و پایلوت مدنی</td><td><span class="badge b-open">کار آینده</span></td><td>رجیستری: ۰ mapping پذیرفته‌شده</td><td>انجام نشده</td></tr>
         </tbody>
       </table>
     </div>
@@ -2830,9 +2732,9 @@ ol.steps li::marker{color:var(--accent);font-weight:900}
       <a href="https://github.com/Varzin-13/twelve-gates" target="_rel">مخزن گیت‌هاب ↗</a>
       <a href="mailto:contact@varzin.org" dir="ltr">contact@varzin.org</a>
     </div>
-    <p>نسخه ۰.۲۹ · تحت ممیزی مداوم · بازبینی بعدی: پس از دریافت اولین نقدهای بیرونی</p>
+    <p>نسخه v0.32 · تحت ممیزی مداوم · کالیبراسیون تجربی، ممیزی بیرونی مستقل و پایلوت مدنی همچنان بازند</p>
     <p style="margin-top:8px">پنج محصول این پروژه:
-      <a href="دوازده_گیت_سند_کامل_ادغامی_v0_31.md" dir="ltr">سند مادر (ادغامی)</a> ·
+      <a href="سند_طراحی_حکومت_شورایی.md" dir="ltr">سند مادر v0.32</a> ·
       <a href="نسخه_اجرایی_۳۰_صفحه‌ای.md">نسخه‌ی اجرایی</a> ·
       <a href="منشور_عمومی_دوازده_گیت.md">منشور عمومی</a> ·
       <a href="پیوست_حقوقی.md">پیوست حقوقی</a> ·

@@ -1,94 +1,97 @@
 # Twelve Gates | دوازده گیت — v0.32
 
-**چارچوب پژوهشی قابل‌ممیزی برای طراحی نهادی — نه طرح آمادهٔ اجرا و نه پیش‌بینی سیاسی.**
+**چارچوب پژوهشی قابل‌ممیزی برای طراحی نهادی؛ نه طرح آمادهٔ اجرا، نه قانون اساسی معتبر، و نه پیش‌بینی سیاسی.**
 
-Twelve Gates is an auditable institutional-design research project with an executable hypothesis model, formal/software checks, parameter-provenance tracking, sensitivity analysis and frozen reproducibility artifacts.
+Twelve Gates یک پروژهٔ پژوهشی در طراحی نهادی است که معماری دوازده حوزهٔ کارکردی، نقش هماهنگی چرخشی Mirror-13، محدودیت‌های Gate Zero، مدل عامل‌محور فرضیه‌ای، آزمون‌های نرم‌افزاری و تحلیل حساسیت را مستند می‌کند.
 
-> Current scientific boundary: the model is reproducible, but it is not empirically calibrated for real-world political prediction. The calibration registry currently accepts **0 empirical parameter mappings**.
+> **مرز ادعا در v0.32:** کد و آزمون‌های نرم‌افزاری بازتولیدپذیرند؛ اما رجیستری کالیبراسیون **۰ نگاشت تجربی پذیرفته‌شده** دارد. اعتبار پیش‌بینی در جهان واقعی و آمادگی اجرا اثبات نشده است.
 
-## Start here | شروع از اینجا
+## شروع از اینجا
 
-- **[Final v0.32 Research Status](docs/FINAL_RESEARCH_STATUS_v0.32.md)** — current technical summary
-- **[Public project page](https://varzin-13.github.io/twelve-gates/)** — public landing page
-- **[Scientific execution audit](docs/SCIENTIFIC_EXECUTION_AUDIT_2026-09-30.md)**
-- **[ABM v2 ODD specification](docs/ABM_V2_ODD_SPEC.md)**
-- **[Formal execution specification](docs/FORMAL_EXECUTION_SPEC_v0_1.md)**
-- **[Calibration & validation plan](docs/ABM_V2_CALIBRATION_VALIDATION_PLAN.md)**
+- **[فهرست و نمای اصلی پروژه](index.html)** — نمای عمومی، ساختار ۱۲ گیت، چرخش و وضعیت پژوهش · [نسخهٔ عمومی آنلاین](https://varzin-13.github.io/twelve-gates/)
+- **[سند طراحی حکومت شورایی](سند_طراحی_حکومت_شورایی.md)** — سند مادر و جزئیات معماری
+- **[نسخهٔ اجرایی ۳۰صفحه‌ای](نسخه_اجرایی_۳۰_صفحه‌ای.md)** — خلاصهٔ طراحی با مرز ادعا
+- **[منشور عمومی](منشور_عمومی_دوازده_گیت.md)** — خلاصهٔ غیرتخصصی
+- **[پیوست حقوقی](پیوست_حقوقی.md)** — پیش‌نویس غیرالزام‌آور و نیازمند بازبینی حقوقی
+- **[پیوست شبیه‌سازی و کد](پیوست_شبیه‌سازی_و_کد.md)** — روش، خروجی‌ها و محدودیت‌های مدل
+- **[گزارش نهایی پژوهشی v0.32](docs/FINAL_RESEARCH_STATUS_v0.32.md)** — مرجع وضعیت فنی
+- [ممیزی اجرای علمی](docs/SCIENTIFIC_EXECUTION_AUDIT_2026-09-30.md) · [مشخصات ODD مدل ABM v2](docs/ABM_V2_ODD_SPEC.md) · [برنامهٔ کالیبراسیون و اعتبارسنجی](docs/ABM_V2_CALIBRATION_VALIDATION_PLAN.md)
 
-## Current technical status
+## معماری پیشنهادی
 
-| Layer | v0.32 status |
+دوازده حوزهٔ کارکردی: اقتصاد، علم، امنیت، فرهنگ، انرژی، آموزش، دادگستری، سلامت، محیط‌زیست، زیرساخت، روابط خارجی و رفاه اجتماعی.
+
+- **۱۲ گیت:** حوزه‌های تصمیم‌گیری و پاسخگویی؛ نه ۱۲ وزارتخانه و نه ۱۲ دولت مستقل.
+- **Mirror-13:** نقش هماهنگی چرخشی با محدودیت‌های ضدتمرکز؛ سازوکار انتخاب، دوره‌ها و آستانه‌های عددی همچنان پیشنهاد طراحی/فرضیه‌اند.
+- **Gate Zero:** طرح محدودسازی بررسی صلاحیت به معیارهای عینی و قابل‌دادرسی؛ مسئلهٔ بازگشتی مشروعیت و مرجع نهایی آن حل نشده است.
+- **اصل بنیادین:** هیچ‌یک از اجزای این مدل بدون فرآیند مشروع و رأی آزاد مردم حق تبدیل‌شدن به ساختار حکومتی ندارد.
+
+## وضعیت فنی v0.32
+
+| لایه | وضعیت |
 |---|---|
-| Executable twelve-gate ABM | Implemented as a hypothesis model |
-| Regression / interface / invariant checks | Automated in GitHub Actions |
-| Parameter provenance | Machine-readable |
-| Active vs inert mechanism audit | Machine-readable |
-| Frozen result artifacts | Protected by Git blob hashes |
-| Formal layer | TLA+ research skeleton + finite-state checker |
-| Accepted empirical calibration mappings | **0** |
-| Real-world predictive validity | **Not established** |
-| Implementation readiness | **Not established** |## Key model findings — with claim boundary
+| مدل عامل‌محور ۱۲ گیت | کد اجراییِ فرضیه‌محور؛ غیرکالیبره |
+| آزمون‌های regression / interface | در GitHub Actions تعریف و اجراپذیر |
+| رجیستری منشأ پارامترها و استفادهٔ فعال/جزئی/غیرفعال | ماشین‌خوان |
+| artifactهای اصلی نتایج | ۹ artifact با Git blob hash فریز شده‌اند |
+| لایهٔ رسمی | اسکلت پژوهشی TLA+ و finite-state checker؛ اجرای کامل TLC ادعا نمی‌شود |
+| نگاشت تجربی پذیرفته‌شده | **۰** |
+| اعتبار پیش‌بینی سیاسی واقعی | اثبات نشده |
+| آمادگی پیاده‌سازی نهادی | اثبات نشده |
+| پایلوت مدنی واقعی | هنوز انجام نشده |
 
-These are properties/results of the model under its assumptions, not probabilities of real political outcomes.
+## یافته‌های مدل — نه احتمال‌های جهان واقعی
 
-- Latest frozen 300×520 stress lineage after implementation/numeric corrections: coded capture endpoint **0.9700**.
-- Post-budget LHS screening: coded capture spans **0–1** across the exploratory parameter space; strongest rank associations are theta_pair ≈ **−0.707** and material-power multiplier ≈ **+0.577**.
-- The coded material-triad power boundary is mathematically **1.8 / 2.30 = 0.7826086957...**
-- Refined phase mapping shows zero modeled capture immediately below that power boundary and theta-dependent behavior immediately above it.
-- Structural alternatives for bilateral coalition-score aggregation change some outputs, showing structural-model uncertainty.
-- The fixed +6 audit schedule covers 12 of 132 possible non-self ordered coordinator-to-auditor pairs in one cycle.
+- آخرین خط پایهٔ stress فریز‌شده: **۳۰۰ اجرا × ۵۲۰ تیک**؛ endpoint تصاحبِ کدشده **۰٫۹۷۰۰**. این مقدار خروجی مدل تحت فرضیات انتخاب‌شده است، نه احتمال تصاحب در ایران یا هر کشور.
+- غربالگری حساسیت LHS پس از اصلاح قاعدهٔ بودجه: **۶۴ نقطهٔ پارامتری × ۶ seed مشترک × ۵۲۰ تیک**؛ endpoint کدشده در فضای بررسی‌شده از ۰ تا ۱ تغییر می‌کند.
+- قوی‌ترین همبستگی‌های رتبه‌ای اکتشافی: theta_pair ≈ **−۰٫۷۰۷** و ضریب قدرت اجرایی مادی ≈ **+۰٫۵۷۷**.
+- مرز 1.8 / 2.30 = **0.7826086957…** نتیجهٔ تعریف آستانه در کد برای یک سه‌تایی مشخص است، نه آستانه‌ای کشف‌شده در جامعهٔ واقعی.
+- انتخاب روش تجمیع امتیاز دوجانبهٔ ائتلاف (minimum / mean / maximum) بخشی از خروجی‌ها را تغییر می‌دهد؛ این نشانهٔ عدم‌قطعیت ساختاری مدل است.
 
-Full details and provenance: **[Final v0.32 Research Status](docs/FINAL_RESEARCH_STATUS_v0.32.md)**.
+شرح کامل، منشأ داده‌ها و محدودیت تفسیر در گزارش نهایی v0.32 و پیوست شبیه‌سازی ثبت شده‌اند.
 
-## Reproduce
+## بازتولید آزمون‌ها
 
-Requirements: Python 3 and NumPy.
+نیازمندی: Python 3 و NumPy. از ریشهٔ مخزن:
 
-    cd simulations
-    python3 test_model.py
-    python3 test_institutional_interfaces.py
-    python3 validate_calibration_registry.py
-    python3 validate_parameter_usage_registry.py
-    python3 validate_frozen_artifacts.py
-    python3 audit_schedule.py
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip numpy
+cd simulations
+python3 test_model.py
+python3 test_institutional_interfaces.py
+python3 validate_calibration_registry.py
+python3 validate_parameter_usage_registry.py
+python3 validate_frozen_artifacts.py
+python3 audit_schedule.py
+cd ..
+python3 formal/abstract_model_check.py
+```
 
-Then:
+گردش کار فعال CI: .github/workflows/execution-audit.yml.
 
-    cd ..
-    python3 formal/abstract_model_check.py
+## نقشهٔ مخزن
 
-The active CI workflow is .github/workflows/execution-audit.yml.
-Completed one-off experiment workflows are intentionally removed after their results are frozen.
+- index.html — فهرست و صفحهٔ عمومی اصلی
+- سند_طراحی_حکومت_شورایی.md — سند مادر طراحی
+- docs/FINAL_RESEARCH_STATUS_v0.32.md — مرجع واحد وضعیت فنی v0.32
+- docs/ — مشخصات ODD، ممیزی علمی، برنامهٔ کالیبراسیون، نقشه‌های فاز و گزارش‌های روش‌شناختی
+- simulations/twelve_gates_model.py — هستهٔ مدل عامل‌محور
+- simulations/results/ — نتایج نسخه‌بندی‌شده
+- simulations/results/FROZEN_ARTIFACT_MANIFEST.json — منشأ و تمامیت artifactهای فریز‌شده
+- formal/ — لایهٔ پژوهشی TLA+ و finite-state checker
+- CHANGELOG.md — تاریخچهٔ اصلاحات
 
-## Repository map
+## اصل صداقت
 
-- index.html — public GitHub Pages landing page
-- docs/FINAL_RESEARCH_STATUS_v0.32.md — single current status document
-- docs/ — formal, methodological and audit documentation
-- simulations/twelve_gates_model.py — executable ABM core
-- simulations/run_model.py — CLI runner
-- simulations/results/ — frozen and versioned result artifacts
-- simulations/results/FROZEN_ARTIFACT_MANIFEST.json — artifact integrity manifest
-- formal/ — formal-specification research layer
-- CHANGELOG.md — correction and development history## Claim discipline
+پروژه میان چهار دسته تمایز می‌گذارد: ویژگی‌های نرم‌افزاری/ریاضی، نتایج شبیه‌سازی مشروط به فرضیات، ادعاهای تجربی نهادی، و انتخاب‌های هنجاری/قانون اساسی. شواهد یک دسته به‌طور خودکار به دستهٔ دیگر منتقل نمی‌شوند.
 
-This repository distinguishes:
-- software/mathematical properties;
-- simulation results conditional on model assumptions;
-- empirical institutional claims;
-- normative/constitutional choices.
+کد، ریاضیات یا شبیه‌سازی نمی‌توانند مشروعیت تأسیسی، پذیرش عمومی، تبعیت بازیگران قدرتمند یا موفقیت یک گذار سیاسی را تولید یا اثبات کنند.
 
-Evidence from one class is not automatically promoted into another.
+## مشارکت و نقد
 
-The project does not claim that code, algebra, cryptography or simulation can manufacture founding legitimacy, public acceptance, compliance, or successful political transition.
+نقد مستند، counterexample، خطای بازتولید، ایراد آماری و منابع جاافتاده از طریق [GitHub Issues](https://github.com/Varzin-13/twelve-gates/issues) و [راهنمای مشارکت](CONTRIBUTING.md) پذیرفته می‌شود.
 
-Historical scripts/results remain where necessary for reproducibility and are not the recommended starting point for new readers.
-
-## License
-
-- Software/code: [MIT](LICENSE)
-- Research prose/documentation: [CC BY-SA 4.0](LICENSE.md)
-
-## Critique and contributions
-
-Counterexamples, reproducibility problems, statistical errors, missed sources and identified overclaims are welcome through GitHub Issues and [CONTRIBUTING.md](CONTRIBUTING.md).
+- نرم‌افزار و کد: [MIT](LICENSE)
+- متن پژوهشی و مستندات: [CC BY-SA 4.0](LICENSE.md)
