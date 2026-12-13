@@ -1,35 +1,43 @@
-# مدل دوازده‌گیت — راهنمای اجرا
+# مدل دوازده‌گیت — راهنمای اجرای پژوهش v0.32
 
-## نصب و اجرای سریع
+## محیط پیشنهادی
+
+از محیط مجازی Python استفاده کنید؛ از نصب سراسری با --break-system-packages خودداری کنید.
+
 ```bash
-cd simulations
-pip install numpy --break-system-packages
-python3 test_model.py                    # اجرای regression suite فعلی
-python3 run_model.py --list-params       # جدول منبع/وضعیت هر پارامتر
-python3 run_model.py --config results/baseline_config.json --n-runs 300 \
-    --shock security,energy,economy --shock-magnitude 0.02 --out results.json
+cd twelve-gates
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip numpy
 ```
 
-## فایل‌ها
+## آزمون‌های اصلی
+
+```bash
+cd simulations
+python3 test_model.py
+python3 test_institutional_interfaces.py
+python3 validate_calibration_registry.py
+python3 validate_parameter_usage_registry.py
+python3 validate_frozen_artifacts.py
+python3 audit_schedule.py
+cd ..
+python3 formal/abstract_model_check.py
+```
+
+## فایل‌های اصلی
+
 | فایل | نقش |
 |---|---|
-| `twelve_gates_model.py` | هسته‌ی مدل — کلاس‌ها، ۱۱ استیج، منطق چرخش/ائتلاف/کارتل |
-| `run_model.py` | رابط خط‌فرمان — اعتبارسنجی config، اعمال شوک، اجرای دسته‌ای |
-| `param_provenance.py` | جدول شفاف: کدام پارامتر از سند، کدام دلبخواه |
-| `test_model.py` | regression suite فعال — تعداد تست‌ها در CI گزارش می‌شود و ثابت فرض نمی‌شود |
-| `results/baseline_config.json` | نمونه کانفیگ قابل‌ویرایش (بدون دستکاری کد پایتون) |
-| `sensitivity_analysis.py` | تحلیل حساسیت سه پارامتر کلیدی |
+| twelve_gates_model.py | هستهٔ ABM؛ عامل‌های گیت و منطق مرحله‌ای |
+| run_model.py | اجرای مدل از config و خط فرمان |
+| results/baseline_config.json | پیکربندی پایه و فرضیات رفتاری |
+| calibration_registry.json | منشأ و وضعیت نگاشت‌های تجربی |
+| parameter_usage_registry.json | پارامترهای فعال، جزئی و غیرفعال |
+| results/FROZEN_ARTIFACT_MANIFEST.json | hash artifactهای فریز‌شده |
 
-## دو باگ واقعی که در ساخت همین ابزار پیدا و رفع شد
-۱. منطق به‌روزرسانی اعتماد اشتباه محاسبه می‌شد (چک خودارجاع نادرست) — اعتماد را مصنوعاً به صفر می‌رساند.
-۲. JSON کلیدهای عددی دیکشنری (trust_row) را به رشته تبدیل می‌کند — بدون `normalize_config()`،
-   هر بار config از فایل خوانده شود، مقادیر واقعی trust/affinity گم و به پیش‌فرض سقوط می‌کنند.
+## مرز صداقت
 
-## مرز صداقت — چیزی که این ابزار *نیست*
-این CLI مدل را **قابل‌اجرا و قابل‌پیکربندی** می‌کند، **نه قابل‌اتکا برای پیش‌بینی واقعی**.
-طبق `param_provenance.py` و `calibration_registry.json`، اکثریت پارامترهای مؤثر هنوز
-غیرکالیبره‌اند و در رجیستری فعلی هیچ mapping تجربی پذیرفته نشده است. هر خروجی باید با
-claim boundary خودش خوانده شود — نه به‌عنوان پیش‌بینی، بلکه پیامد یک مجموعه فرض مشخص.
+مدل با Python و NumPy اجرا می‌شود و به پکیج Mesa وابسته نیست. «قابل‌اجرا» به معنای «قابل‌اعتماد برای پیش‌بینی واقعی» نیست. رجیستری کالیبراسیون v0.32 دارای **۰ نگاشت تجربی پذیرفته‌شده** است. خروجی‌ها فقط پیامد پیکربندی‌ها و فرضیات مدل‌اند.
 
-برای وضعیت به‌روز v0.32 به README ریشه، `docs/SCIENTIFIC_EXECUTION_AUDIT_2026-09-30.md`
-و `docs/ABM_V2_ODD_SPEC.md` مراجعه شود.
+برای مرجع کامل به README.md، docs/FINAL_RESEARCH_STATUS_v0.32.md و docs/ABM_V2_ODD_SPEC.md مراجعه کنید.
