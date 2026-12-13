@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://varzin-13.github.io/twelve-gates/sitemap.xml
